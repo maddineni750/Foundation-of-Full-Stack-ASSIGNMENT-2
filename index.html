@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fixed Deposit Application Form">
+  <title>Fixed Deposit Application</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">FD</div>
+      <div>
+        <p class="eyebrow">SAVINGS & INVESTMENTS</p>
+        <h1>Fixed Deposit Application</h1>
+        <p class="hero-copy">Start saving with confidence. Complete the details below to apply for a fixed deposit.</p>
+      </div>
+    </header>
+
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div>
+          <p class="step-label">APPLICATION FORM · 01</p>
+          <h2 id="form-title">Applicant details</h2>
+        </div>
+        <span class="secure-tag">● Secure form</span>
+      </div>
+
+      <form id="fdForm">
+        <fieldset>
+          <legend>Personal information</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full name <span>*</span></label>
+              <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" minlength="3" maxlength="60" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="dob">Date of birth <span>*</span></label>
+              <input id="dob" name="dob" type="date" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span>*</span></label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number <span>*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" inputmode="numeric" maxlength="10" title="Enter a valid 10-digit Indian mobile number" required>
+            </div>
+            <div class="field full">
+              <label for="address">Residential address <span>*</span></label>
+              <textarea id="address" name="address" rows="3" placeholder="House number, street, city, state and PIN code" minlength="10" maxlength="250" required></textarea>
+            </div>
+            <div class="field">
+              <label for="pan">PAN number <span>*</span></label>
+              <input id="pan" name="pan" type="text" placeholder="ABCDE1234F" pattern="[A-Z]{5}[0-9]{4}[A-Z]" maxlength="10" title="Enter PAN in format ABCDE1234F" required>
+            </div>
+            <div class="field">
+              <label for="account">Existing bank account number</label>
+              <input id="account" name="account" type="text" inputmode="numeric" pattern="[0-9]{9,18}" placeholder="9 to 18 digit account number">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Fixed deposit details</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="amount">Deposit amount (₹) <span>*</span></label>
+              <input id="amount" name="amount" type="number" min="1000" max="10000000" step="1000" placeholder="Minimum ₹1,000" required>
+              <small>Enter an amount between ₹1,000 and ₹1,00,00,000.</small>
+            </div>
+            <div class="field">
+              <label for="tenure">Deposit tenure <span>*</span></label>
+              <select id="tenure" name="tenure" required>
+                <option value="">Select tenure</option>
+                <option value="6 months">6 months</option>
+                <option value="1 year">1 year</option>
+                <option value="2 years">2 years</option>
+                <option value="3 years">3 years</option>
+                <option value="5 years">5 years</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="interest">Interest payout preference <span>*</span></label>
+              <select id="interest" name="interest" required>
+                <option value="">Choose payout option</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="At maturity">At maturity</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="funding">Funding account type <span>*</span></label>
+              <select id="funding" name="funding" required>
+                <option value="">Select account type</option>
+                <option value="Savings account">Savings account</option>
+                <option value="Current account">Current account</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Account category <span>*</span></label>
+              <div class="radio-row">
+                <label class="radio-option"><input type="radio" name="category" value="Regular" required> <span>Regular</span></label>
+                <label class="radio-option"><input type="radio" name="category" value="Senior citizen"> <span>Senior citizen</span></label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="declaration">
+          <label class="check-option">
+            <input type="checkbox" id="declaration" name="declaration" required>
+            <span>I confirm that the information provided is accurate and agree to the bank's terms and conditions. <b>*</b></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-reset" type="reset">Reset form</button>
+          <button class="btn btn-submit" type="submit">Submit application <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="required-note">Fields marked <b>*</b> are required.</p>
+      </form>
+    </section>
+    <footer>Demo application form · No real banking transaction will be performed.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
